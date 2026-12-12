@@ -1,0 +1,65 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct TreeNode {
+    int key;
+    struct TreeNode* left;
+    struct TreeNode* right;
+} TreeNode;
+
+TreeNode* createNode(int key) {
+    TreeNode* newNode = (TreeNode*)malloc(sizeof(TreeNode));
+    newNode->key = key;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+
+TreeNode* insertNode(TreeNode* root, int key) {
+    if (root == NULL) {
+        return createNode(key);
+    }
+    if (key < root->key) {
+        root->left = insertNode(root->left, key);
+    } else {
+        root->right = insertNode(root->right, key);
+    }
+    return root;
+}
+
+void inorderTraversal(TreeNode* root) {
+    if (root != NULL) {
+        inorderTraversal(root->left);
+        printf("%d ", root->key);
+        inorderTraversal(root->right);
+    }
+}
+
+void freeTree(TreeNode* root) {
+    if (root != NULL) {
+        freeTree(root->left);
+        freeTree(root->right);
+        free(root);
+    }
+}
+
+int main(void) {
+    int data[] = {69, 10, 30, 2, 16, 8, 31, 22};
+    int n = sizeof(data) / sizeof(data[0]);
+    int i;
+    TreeNode* root = NULL;
+
+    printf("초기 데이터: ");
+    for (i = 0; i < n; i++) {
+        printf("%d ", data[i]);
+        root = insertNode(root, data[i]);
+    }
+    printf("\n");
+
+    printf("트리 정렬 결과: ");
+    inorderTraversal(root);
+    printf("\n");
+
+    freeTree(root);
+    return 0;
+}
