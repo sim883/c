@@ -1,0 +1,62 @@
+#include <stdio.h>
+
+#define DATA_SIZE 10
+#define INDEX_SIZE 3
+#define BLOCK_SIZE 4
+
+typedef struct IndexEntry {
+    int key;
+    int index;
+} IndexEntry;
+
+int indexedSequentialSearch(int arr[], int n, IndexEntry indexTable[], int indexCount, int target) {
+    int i;
+    int startIdx = 0;
+    int endIdx = n - 1;
+
+    if (target < arr[0] || target > arr[n - 1]) {
+        return -1;
+    }
+
+    for (i = 0; i < indexCount; i++) {
+        if (indexTable[i].key > target) {
+            break;
+        }
+        startIdx = indexTable[i].index;
+    }
+
+    if (i < indexCount) {
+        endIdx = indexTable[i].index - 1;
+    } else {
+        endIdx = n - 1;
+    }
+
+    for (i = startIdx; i <= endIdx; i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int main(void) {
+    int data[DATA_SIZE] = {3, 9, 15, 22, 27, 34, 41, 48, 55, 62};
+    IndexEntry indexTable[INDEX_SIZE] = {
+        {3, 0},
+        {27, 4},
+        {41, 6}
+    };
+    int target = 48;
+    int result;
+
+    result = indexedSequentialSearch(data, DATA_SIZE, indexTable, INDEX_SIZE, target);
+
+    if (result != -1) {
+        printf("키 %d를 인덱스 %d에서 찾았습니다.\n", target, result);
+    } else {
+        printf("키 %d를 찾지 못했습니다.\n", target);
+    }
+
+    return 0;
+}
