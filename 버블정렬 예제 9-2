@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+void swap(int* a, int* b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void bubbleSort(int arr[], int n) {
+    int i, j, swapped;
+
+    for (i = 0; i < n - 1; i++) {
+        swapped = 0;
+        for (j = 0; j < n - 1 - i; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(&arr[j], &arr[j + 1]);
+                swapped = 1;
+            }
+        }
+        if (swapped == 0) {
+            break;
+        }
+    }
+}
+
+void printArray(int arr[], int n) {
+    int i;
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int data[] = {69, 10, 30, 2, 16, 8, 31, 22};
+    int n = sizeof(data) / sizeof(data[0]);
+
+    printf("초기 배열: ");
+    printArray(data, n);
+
+    bubbleSort(data, n);
+
+    printf("버블정렬 결과: ");
+    printArray(data, n);
+
+    return 0;
+}
