@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+void swap(int* a, int* b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    int j;
+
+    for (j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);
+    return i + 1;
+}
+
+void quickSort(int arr[], int low, int high) {
+    int pivotIdx;
+
+    if (low < high) {
+        pivotIdx = partition(arr, low, high);
+        quickSort(arr, low, pivotIdx - 1);
+        quickSort(arr, pivotIdx + 1, high);
+    }
+}
+
+void printArray(int arr[], int n) {
+    int i;
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int data[] = {69, 10, 30, 2, 16, 8, 31, 22};
+    int n = sizeof(data) / sizeof(data[0]);
+
+    printf("초기 배열: ");
+    printArray(data, n);
+
+    quickSort(data, 0, n - 1);
+
+    printf("퀵정렬 결과: ");
+    printArray(data, n);
+
+    return 0;
+}
